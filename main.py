@@ -1,13 +1,17 @@
-"""Grandma Learned to Unsend — one-line entry.
+"""Home in Nine Minutes — one-line entry, attempt 2.
 
-Joke mechanism: grandma masters a phone feature (unsend) too well and
-immediately weaponizes it for a decades-old family grudge. The withheld
-1987 crime and the warm "Love, Grandma" sign-off carry the voice.
+Joke mechanism: grandma reports jury duty like a weather update, then
+the middle sentence quietly convicts her own son — she can spot a liar
+because she raised one. The court sending her home in nine minutes is
+the button, and the warm sign-off lands right after the insult.
 """
 
 import os
 
-LINE = "Learned to unsend texts, so I unsent my apology to your aunt. She knows what she did in 1987. Love, Grandma"
+LINE = (
+    "Jury duty today. Told them I can spot a liar — I raised your "
+    "father. Home in nine minutes. Love, Grandma"
+)
 
 
 def validate(line):
@@ -15,6 +19,7 @@ def validate(line):
     assert 0 < len(line) <= 118, len(line)
     assert "\n" not in line and line == line.strip()
     assert line.endswith("Love, Grandma")
+    assert "jury" in line.lower() and "nine minutes" in line
     return line
 
 
